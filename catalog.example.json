@@ -1,0 +1,36 @@
+[
+  {
+    "sku": "HM-101",
+    "name": "Органайзер для холодильника, 3 л",
+    "category": "Хранение",
+    "cost": 188,
+    "pack_size": 12,
+    "lead_time_days": 8,
+    "listings": {
+      "WB-Основной": {
+        "nm_id": 310210000,
+        "chrt_id": 839800000,
+        "barcode": "2005738400000",
+        "price": 549,
+        "commission_pct": 20,
+        "logistics": 55,
+        "incoming_supply": 0
+      },
+      "WB-Бренд2": {
+        "nm_id": 310210100,
+        "chrt_id": 839800100,
+        "barcode": "2005738410000",
+        "price": 529,
+        "commission_pct": 22,
+        "logistics": 59
+      },
+      "Ozon-Основной": {
+        "offer_id": "DOM-041",
+        "ozon_sku": 1910200000,
+        "price": 589,
+        "commission_pct": 18,
+        "logistics": 63
+      }
+    }
+  }
+]
