@@ -3,542 +3,539 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F8FA">
 <title>План закупок · Wildberries и Ozon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --tblr-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --tblr-body-bg: #f4f6fb;
-    --tblr-border-color: rgba(15, 23, 42, 0.08);
-    --tblr-primary: #4f46e5;
-    --tblr-primary-rgb: 79, 70, 229;
-  }
-  body {
-    background: var(--tblr-body-bg);
-    color: #0f172a;
-    -webkit-font-smoothing: antialiased;
-  }
-  /* Modern dark sidebar */
-  aside.navbar-vertical {
-    background: linear-gradient(180deg, #0b1120 0%, #111827 100%) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .navbar-brand a {
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #f8fafc !important;
-  }
-  .navbar-brand .avatar {
-    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-    border-radius: 9px !important;
-  }
-  aside.navbar-vertical .nav-link {
-    margin: 2px 10px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    color: #94a3b8;
-    font-weight: 500;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  aside.navbar-vertical .nav-link:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #f8fafc;
-  }
-  .nav-link.active-filter {
-    background: rgba(99, 102, 241, 0.18) !important;
-    color: #ffffff !important;
-    box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.28);
-  }
-  /* Page header & controls */
-  .page-header {
-    padding-top: 1.25rem;
-    margin-bottom: 0.5rem;
-  }
-  .page-pretitle {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: #64748b;
-  }
-  .page-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: #0f172a;
-  }
-  .form-select, .form-control, .input-group-text {
-    border-radius: 8px;
-    border-color: rgba(15, 23, 42, 0.12);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  }
-  .form-select:focus, .form-control:focus {
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-  }
-  .btn {
-    border-radius: 8px;
-    font-weight: 600;
-    transition: all 0.15s ease;
-  }
-  .btn-primary {
-    background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
-    border-color: #4f46e5;
-    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25), 0 4px 10px rgba(79, 70, 229, 0.18);
-  }
-  .btn-primary:hover {
-    background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
-    border-color: #4338ca;
-    transform: translateY(-1px);
-  }
-  .btn-white {
-    background: #ffffff;
-    border-color: rgba(15, 23, 42, 0.12);
-    color: #334155;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  }
-  .btn-white:hover {
-    background: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.2);
-    color: #0f172a;
-  }
-  /* Modern elevated cards */
-  .card {
-    border: 1px solid rgba(15, 23, 42, 0.07);
-    border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.03);
-    overflow: hidden;
-  }
-  .row-cards .card {
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .row-cards .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 24px rgba(15, 23, 42, 0.04);
-  }
-  .card-header {
-    background: #ffffff;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-    padding: 1rem 1.25rem;
-  }
-  .card-footer {
-    background: #fafbfd;
-    border-top: 1px solid rgba(15, 23, 42, 0.06);
-  }
-  .subheader {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: #64748b;
-  }
-  .h1.numeric {
-    font-size: 1.85rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-  .progress {
-    border-radius: 999px;
-    background: #e2e8f0;
-  }
-  .progress-bar {
-    border-radius: 999px;
-  }
-  /* Clean SaaS Table */
-  .numeric, .font-tabular {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 13px;
-  }
-  .h1.numeric {
-    font-family: 'Inter', sans-serif;
-    font-variant-numeric: tabular-nums;
-  }
-  .table thead th {
-    background: #f8fafc;
-    color: #64748b;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    padding: 11px 16px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
-  }
-  .table tbody td {
-    padding: 13px 16px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
-  }
-  .table-hover tbody tr.data-row {
-    cursor: pointer;
-    transition: background 0.12s ease;
-  }
-  .table-hover tbody tr.data-row:hover {
-    background: #f8faff;
-  }
-  .item-button {
-    border: 0;
-    background: transparent;
-    padding: 0;
-    text-align: left;
-    font-weight: 600;
-    font-size: 14px;
-    color: #0f172a;
-  }
-  .item-button:hover {
-    color: #4f46e5;
-  }
-  .badge {
-    border-radius: 6px;
-    font-weight: 600;
-    padding: 4px 8px;
-  }
-  .sort-btn {
-    border: 0;
-    background: transparent;
-    padding: 0;
-    color: inherit;
-    font: inherit;
-    text-transform: inherit;
-    letter-spacing: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-  }
-  .sort-btn:hover {
-    color: #0f172a;
-  }
-  .offcanvas-detail {
-    width: 540px !important;
-    max-width: 100vw !important;
-    border-left: 1px solid rgba(15, 23, 42, 0.08);
-    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.12);
-  }
-  .cover-bar {
-    width: 58px;
-    height: 5px;
-  }
+:root {
+  color-scheme: light;
+  --canvas: #F7F8FA;
+  --paper: #FFFFFF;
+  --line: #EAECF0;
+  --ink: #111827;
+  --muted: #5F6979;
+  --subtle: #F2F4F7;
+  --accent: #6D28D9;
+  --accent-hover: #5B21B6;
+  --accent-soft: #F5F3FF;
+  --accent-border: #DDD6FE;
+  --danger: #B42318;
+  --danger-soft: #FEF3F2;
+  --warn: #93370D;
+  --warn-soft: #FFFAEB;
+  --success: #067647;
+  --success-soft: #ECFDF3;
+  --blue: #175CD3;
+  --blue-soft: #EFF8FF;
+  --shadow: 0 1px 3px rgb(16 24 40 / 4%), 0 4px 14px rgb(16 24 40 / 3%);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+body:has(dialog[open], .sidebar.is-open) { overflow: hidden; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.icon { display: block; flex: 0 0 auto; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.skip-link { position: fixed; z-index: 10; top: 10px; left: 10px; padding: 8px 12px; background: var(--paper); transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+body:has(.sidebar.is-open) .skip-link { visibility: hidden; }
+.shell { display: grid; grid-template-columns: 234px minmax(0, 1fr); min-height: 100dvh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  overflow: auto;
+  padding: 24px 15px 16px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 5px 2px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  border: 1px solid var(--accent-border);
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.brand-mark .icon { width: 21px; height: 21px; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 15px; font-weight: 800; letter-spacing: -.035em; }
+.brand small { color: var(--muted); font-size: 11px; }
+.navigation { display: grid; gap: 22px; }
+.nav-label {
+  display: block;
+  margin: 0 0 7px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 39px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #344054;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.nav-link + .nav-link { margin-top: 2px; }
+.nav-link .icon { width: 16px; height: 16px; color: #667085; }
+.nav-link[aria-pressed="false"]:hover:enabled { background: var(--subtle); }
+.nav-link[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-hover); }
+.nav-link[aria-pressed="true"] .icon { color: var(--accent); }
+.nav-count { margin-left: auto; min-width: 24px; padding: 1px 4px; border-radius: 6px; background: var(--subtle); text-align: center; font: 500 10px/1.6 var(--mono); }
+.nav-link[aria-pressed="true"] .nav-count { background: var(--accent-border); }
+.nav-field { margin: 0 3px; }
+.nav-field select { width: 100%; }
+.sidebar-bottom { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid var(--line); }
+.mode { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-hover); padding: 3px 8px; font-size: 11px; font-weight: 650; }
+.mode::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.mode.is-live { color: var(--success); background: var(--success-soft); }
+.snapshot-date { margin-top: 7px; color: var(--muted); font-size: 11px; }
+.menu-toggle, .nav-close, .nav-backdrop { display: none; }
+.main { width: 100%; min-width: 0; max-width: 1740px; margin: 0 auto; padding: 29px clamp(20px, 3vw, 44px) 42px; }
+.main:focus { outline: none; }
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.breadcrumb { display: flex; align-items: center; gap: 8px; min-height: 19px; color: var(--muted); font-size: 12px; font-weight: 550; }
+.breadcrumb .icon { width: 15px; height: 15px; }
+h1 { margin-top: 8px; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.13; font-weight: 800; letter-spacing: -.055em; }
+.subtitle { margin-top: 5px; color: var(--muted); font-size: 13px; }
+.header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.button, .field-control, .target-control { min-height: 38px; border: 1px solid #E0E3EA; border-radius: 9px; background: var(--paper); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 11px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.button .icon { width: 16px; height: 16px; }
+.button:hover:enabled { background: var(--subtle); }
+.button.accent { border-color: var(--accent); background: var(--accent); color: white; }
+.button.accent:hover:enabled { border-color: var(--accent-hover); background: var(--accent-hover); }
+.icon-button { width: 38px; padding: 0; }
+.button.menu-toggle, .button.nav-close { display: none; }
+.field-control { padding: 6px 9px; min-width: 0; font-size: 12px; }
+.target-control { display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; color: var(--muted); font-size: 12px; }
+.target-control input { width: 4ch; min-width: 50px; padding: 3px 2px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); }
+.numeric { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 21px 0 18px; }
+.pills { display: flex; gap: 5px; flex-wrap: wrap; }
+.pill-button { min-height: 36px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #475467; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.pill-button:hover { background: var(--subtle); }
+.pill-button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+.search-box { position: relative; width: min(100%, 304px); }
+.search-box .icon { position: absolute; top: 11px; left: 10px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.search-box input { width: 100%; padding-left: 33px; }
+.notice { padding: 10px 13px; border-radius: 9px; background: var(--blue-soft); color: var(--blue); font-size: 12px; }
+#error, #live-note { margin-bottom: 12px; }
+.notice.error { background: var(--danger-soft); color: var(--danger); }
+.notice.warn { background: var(--warn-soft); color: var(--warn); }
+.card { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { display: flex; flex-direction: column; gap: 7px; padding: 15px 15px 14px; }
+.kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.kpi-title { color: var(--muted); font-size: 12px; font-weight: 600; }
+.kpi-icon { display: grid; flex: 0 0 auto; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--accent); background: var(--accent-soft); }
+.kpi-icon.is-danger { color: var(--danger); background: var(--danger-soft); }
+.kpi-icon.is-blue { color: var(--blue); background: var(--blue-soft); }
+.kpi-icon.is-success { color: var(--success); background: var(--success-soft); }
+.kpi-value { font-size: clamp(24px, 2.4vw, 35px); font-weight: 750; line-height: 1.12; letter-spacing: -.055em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi-value.is-danger { color: var(--danger); }
+.kpi-unit { color: var(--muted); font-size: .52em; font-weight: 600; letter-spacing: 0; }
+.kpi-note { margin: auto 0 1px; color: var(--muted); font-size: 11px; }
+.progress { height: 5px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+.progress-bar { height: 100%; border-radius: inherit; background: var(--accent); }
+.progress-bar.is-danger { background: #F04438; }
+.progress-bar.is-warn { background: #DC6803; }
+.progress-bar.is-success { background: #12B76A; }
+.table-card { overflow: hidden; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 15px 17px; }
+.card-head h2 { font-size: 18px; font-weight: 750; letter-spacing: -.035em; }
+.table-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+.table-controls select { min-height: 34px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 768px; border-collapse: collapse; text-align: left; font-size: 12px; }
+th, td { padding: 12px 11px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th:first-child, td:first-child { padding-left: 17px; }
+th:last-child, td:last-child { padding-right: 17px; }
+th { border-top: 1px solid var(--line); background: #F9FAFB; color: var(--muted); font-size: 11px; font-weight: 650; white-space: nowrap; }
+.numeric-col { text-align: right; white-space: nowrap; }
+.data-row { cursor: pointer; }
+.data-row:hover, .data-row:focus-within { background: var(--accent-soft); }
+.item-button { display: block; border: 0; padding: 0; background: none; text-align: left; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.item-button:hover { color: var(--accent-hover); }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px; border-radius: 6px; background: var(--subtle); color: #475467; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.tag.is-danger { color: var(--danger); background: var(--danger-soft); }
+.tag.is-warn { color: var(--warn); background: var(--warn-soft); }
+.tag.is-success { color: var(--success); background: var(--success-soft); }
+.tag.is-blue { color: var(--blue); background: var(--blue-soft); }
+.tag.is-violet { color: var(--accent-hover); background: var(--accent-soft); }
+.tag-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.stock-note { margin-top: 4px; }
+.sort-button { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.sort-button:hover, th[aria-sort] .sort-button { color: var(--accent-hover); }
+.sort-button .icon { width: 12px; height: 12px; }
+.cover-value { display: flex; align-items: center; justify-content: flex-end; gap: 7px; }
+.cover-track { width: 44px; }
+.order-qty { font-weight: 600; }
+.order-qty.is-positive { color: var(--accent-hover); }
+.order-qty.is-empty { color: var(--muted); }
+.cell-label { display: none; }
+.empty-row { padding: 22px 16px; text-align: center; color: var(--muted); }
+.table-footer { padding: 11px 17px; background: #F9FAFB; color: var(--muted); font-size: 11px; }
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(540px, 100%);
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: -12px 0 36px rgb(16 24 40 / 10%);
+}
+.drawer[open] { display: flex; flex-direction: column; animation: drawer-enter 200ms ease-out both; }
+.drawer::backdrop { background: rgb(17 24 39 / 38%); }
+@keyframes drawer-enter { from { transform: translateX(100%); } }
+.drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { margin-top: 4px; font-size: 23px; line-height: 1.16; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.drawer-caption { color: var(--muted); font: 500 11px/1.5 var(--mono); overflow-wrap: anywhere; }
+.drawer-body { display: grid; flex: 1; min-height: 0; align-content: start; gap: 16px; padding: 16px 20px 24px; overflow: auto; overscroll-behavior: contain; background: var(--canvas); }
+.detail-card { padding: 13px; }
+.detail-title { font-size: 14px; font-weight: 700; }
+.detail-section { display: grid; gap: 8px; min-width: 0; }
+.detail-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; }
+.detail-meta { margin-top: 3px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-top: 7px; }
+.detail-grid > div { padding: 7px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.detail-grid dt { color: var(--muted); font-size: 11px; }
+.detail-grid dd { margin-top: 2px; font-size: 11px; font-weight: 500; }
+.detail-card .notice { margin-top: 7px; }
+.telegram { display: grid; gap: 9px; }
+.telegram .detail-title { display: flex; align-items: center; gap: 6px; }
+.telegram .detail-title .icon { color: var(--accent); }
+.telegram .pill-button { min-height: 32px; }
+.telegram textarea { width: 100%; min-height: 110px; padding: 8px; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--accent-soft); resize: vertical; font-size: 11px; }
+.telegram .button { justify-self: start; }
+@media (max-width: 1080px) {
+  .shell { grid-template-columns: 206px minmax(0, 1fr); }
+  .kpi { padding: 12px; }
+  .kpi-icon { width: 29px; height: 29px; }
+  .kpi-icon .icon { width: 15px; height: 15px; }
+}
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 5; width: min(280px, 86vw); transform: translateX(-100%); visibility: hidden; transition: transform 180ms, visibility 180ms; }
+  .sidebar.is-open { transform: none; visibility: visible; }
+  .nav-backdrop { display: block; position: fixed; z-index: 4; inset: 0; border: 0; background: rgb(17 24 39 / 38%); }
+  .button.menu-toggle, .button.nav-close { display: inline-flex; }
+  .menu-toggle { width: 35px; min-height: 35px; }
+  .nav-close { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .main { padding: 15px 13px 28px; }
+  .page-header { gap: 12px; }
+  h1 { margin-top: 10px; }
+  .header-actions { gap: 6px; }
+  .header-actions .button, .target-control { font-size: 11px; }
+  .header-actions .button { padding-inline: 8px; }
+  .header-actions .icon-button { width: 34px; padding: 0; }
+  .target-control { padding-inline: 6px; gap: 3px; }
+  .target-control input { min-width: 40px; }
+  .filter-bar { align-items: stretch; flex-direction: column; gap: 8px; margin: 14px 0 12px; }
+  .search-box { width: 100%; }
+  .search-box input, .target-control input, .nav-field select { font-size: 16px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpi-note { font-size: 10px; }
+  .card-head { padding: 12px; }
+  .table-controls { width: 100%; }
+  .table-controls select { flex: 1; }
+  .table-scroll { overflow: visible; }
+  table, tbody { display: block; min-width: 0; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sort-button { visibility: hidden; }
+  tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 8px; padding: 11px 12px; border-top: 1px solid var(--line); }
+  tbody td { display: block; border: 0; padding: 0; }
+  tbody td:first-child, tbody td:last-child { padding: 0; }
+  .item-cell { grid-column: 1 / 3; }
+  .status-cell { justify-self: end; text-align: right; }
+  .numeric-col { text-align: left; white-space: normal; }
+  .cell-label { display: block; color: var(--muted); font-size: 10px; }
+  .cover-value { justify-content: flex-start; gap: 5px; }
+  .cover-track { width: 30px; }
+  .value-cell { grid-column: span 2; }
+  tbody .empty-row { grid-column: 1 / -1; padding: 6px 0; }
+  .table-footer { border-top: 1px solid var(--line); padding-inline: 12px; }
+  .drawer-head, .drawer-body { padding-inline: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .drawer[open] { animation: none; transition: none; }
+}
 </style>
 </head>
-<body class="layout-fluid">
-<div class="page">
-  <!-- Sidebar -->
-  <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Меню">
-        <span class="navbar-toggler-icon"></span>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 22 3 17V7l9-5 9 5v10l-9 5Zm0 0V12M3 7l9 5 9-5M7.5 4.5l9 5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 4.9-7.8 13A2 2 0 0 0 4.2 21h15.6a2 2 0 0 0 1.7-3.1l-7.8-13a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M2 10l2-6h16l2 6M2 10c0 3 5 3 5 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 5 3 5 0M10 20v-5h4v5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm5 2V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l2 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+  <symbol id="i-ruble" viewBox="0 0 24 24"><path d="M8 21V4h5a4 4 0 0 1 0 8H5m0 4h10"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="m9 8-4-4-4 4m4-4v16M15 16l4 4 4-4m-4 4V4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-5-5 5 5 5-5"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-7 18-4-8-8-4 19-6ZM11 13 22 3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4H4v12h1"/></symbol>
+</svg>
+<a class="skip-link" href="#main">К содержимому</a>
+<div class="shell">
+  <button class="nav-backdrop" id="nav-backdrop" type="button" tabindex="-1" aria-label="Закрыть фильтры" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Фильтры закупок">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
+      <div><strong>Закупки МП</strong><small>Wildberries и Ozon</small></div>
+      <button class="button icon-button nav-close" id="nav-close" type="button" aria-label="Закрыть фильтры">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
-      <h1 class="navbar-brand navbar-brand-autodark">
-        <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
-          <span class="avatar avatar-sm bg-primary text-white rounded">
-            <i class="ti ti-packages"></i>
-          </span>
-          <span>Закупки МП</span>
-        </a>
-      </h1>
-      <div class="collapse navbar-collapse" id="sidebar-menu">
-        <ul class="navbar-nav pt-lg-3">
-          <li class="nav-item">
-            <div class="px-3 pb-2 text-uppercase text-secondary small fw-bold" style="font-size: 11px; letter-spacing: .06em;">Статусы запаса</div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active-filter" href="#" data-nav-status="">
-              <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-layout-grid"></i></span>
-              <span class="nav-link-title">Все позиции</span>
-              <span class="badge badge-sm bg-secondary-lt ms-auto" id="nav-count-all">0</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" data-nav-status="CRITICAL">
-              <span class="nav-link-icon d-md-none d-lg-inline-block text-red"><i class="ti ti-alert-triangle"></i></span>
-              <span class="nav-link-title">Критично</span>
-              <span class="badge badge-sm bg-red text-red-fg ms-auto" id="nav-count-critical">0</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" data-nav-status="WARNING">
-              <span class="nav-link-icon d-md-none d-lg-inline-block text-yellow"><i class="ti ti-clock-exclamation"></i></span>
-              <span class="nav-link-title">Скоро заказ</span>
-              <span class="badge badge-sm bg-yellow text-yellow-fg ms-auto" id="nav-count-warning">0</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" data-nav-status="OK">
-              <span class="nav-link-icon d-md-none d-lg-inline-block text-green"><i class="ti ti-circle-check"></i></span>
-              <span class="nav-link-title">Норма и избыток</span>
-              <span class="badge badge-sm bg-green-lt ms-auto" id="nav-count-ok">0</span>
-            </a>
-          </li>
-
-          <li class="nav-item mt-3">
-            <div class="px-3 pb-2 text-uppercase text-secondary small fw-bold" style="font-size: 11px; letter-spacing: .06em;">Площадки</div>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" data-nav-mp="">
-              <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-building-store"></i></span>
-              <span class="nav-link-title">Все площадки</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" data-nav-mp="WB">
-              <span class="nav-link-icon d-md-none d-lg-inline-block text-purple"><i class="ti ti-shopping-bag"></i></span>
-              <span class="nav-link-title">Wildberries</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#" data-nav-mp="Ozon">
-              <span class="nav-link-icon d-md-none d-lg-inline-block text-azure"><i class="ti ti-box"></i></span>
-              <span class="nav-link-title">Ozon</span>
-            </a>
-          </li>
-
-          <li class="nav-item mt-auto pt-4">
-            <div class="px-3 py-3 border-top border-secondary border-opacity-25">
-              <div class="small text-secondary" id="mode">Демо-данные</div>
-              <div class="small text-secondary mt-1" id="as-of">Загрузка…</div>
-            </div>
-          </li>
-        </ul>
-      </div>
     </div>
-  </aside>
-
-  <!-- Main Wrapper -->
-  <div class="page-wrapper">
-    <!-- Page Header -->
-    <div class="page-header d-print-none">
-      <div class="container-xl">
-        <div class="row g-2 align-items-center">
-          <div class="col">
-            <div class="page-pretitle">Мультикабинетная аналитика · Wildberries и Ozon</div>
-            <h2 class="page-title">План закупок</h2>
-          </div>
-          <div class="col-auto ms-auto d-print-none">
-            <div class="btn-list align-items-center">
-              <select id="cabinet" class="form-select w-auto" aria-label="Кабинет">
-                <option value="">Все кабинеты</option>
-              </select>
-              <div class="input-group w-auto" title="Целевой запас в днях">
-                <span class="input-group-text">Запас</span>
-                <input id="target" type="number" class="form-control numeric" style="width: 72px;" min="1" max="180" value="30" aria-label="Целевой запас, дней">
-                <span class="input-group-text">дн.</span>
-              </div>
-              <button id="refresh" type="button" class="btn btn-white">
-                <i class="ti ti-refresh me-1"></i>Обновить
-              </button>
-              <button id="export" type="button" class="btn btn-primary" disabled>
-                <i class="ti ti-file-spreadsheet me-1"></i>Экспорт XLSX
-              </button>
-              <button id="json-export" type="button" class="btn btn-outline-secondary" hidden title="Скачать JSON-снимок">
-                <i class="ti ti-code"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Page Body -->
-    <div class="page-body">
-      <div class="container-xl">
-        <div id="error" class="alert alert-danger" role="alert" hidden></div>
-        <div id="live-note" class="alert alert-info" role="status" hidden>
-          <i class="ti ti-info-circle me-2"></i>Для Ozon в живом режиме отображаются фактические остатки FBO/FBS из API кабинета.
-        </div>
-
-        <!-- KPI Row -->
-        <div class="row row-deck row-cards mb-3">
-          <div class="col-sm-6 col-lg-3">
-            <div class="card">
-              <div class="card-body">
-                <div class="d-flex align-items-center">
-                  <div class="subheader">SKU к закупке</div>
-                  <span class="avatar avatar-sm bg-blue-lt ms-auto"><i class="ti ti-shopping-cart"></i></span>
-                </div>
-                <div class="h1 mb-2 mt-1 numeric" id="kpi-skus">0</div>
-                <div class="d-flex mb-1 small text-secondary">
-                  <span id="row-count">Позиций: 0</span>
-                </div>
-                <div class="progress progress-sm">
-                  <div class="progress-bar bg-primary" id="bar-skus" style="width: 0%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-lg-3">
-            <div class="card">
-              <div class="card-body">
-                <div class="d-flex align-items-center">
-                  <div class="subheader">Критичные позиции</div>
-                  <span class="avatar avatar-sm bg-red-lt ms-auto"><i class="ti ti-alert-triangle"></i></span>
-                </div>
-                <div class="h1 mb-2 mt-1 numeric text-red" id="kpi-critical">0</div>
-                <div class="d-flex mb-1 small text-secondary">
-                  <span>Запас меньше срока поставки</span>
-                </div>
-                <div class="progress progress-sm">
-                  <div class="progress-bar bg-red" id="bar-critical" style="width: 0%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-lg-3">
-            <div class="card">
-              <div class="card-body">
-                <div class="d-flex align-items-center">
-                  <div class="subheader">Итого к заказу</div>
-                  <span class="avatar avatar-sm bg-azure-lt ms-auto"><i class="ti ti-package"></i></span>
-                </div>
-                <div class="h1 mb-2 mt-1 numeric"><span id="kpi-order">0</span> <span class="fs-3 fw-normal text-secondary">шт.</span></div>
-                <div class="d-flex mb-1 small text-secondary">
-                  <span>С учётом кратности коробов</span>
-                </div>
-                <div class="progress progress-sm">
-                  <div class="progress-bar bg-azure" style="width: 100%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-lg-3">
-            <div class="card">
-              <div class="card-body">
-                <div class="d-flex align-items-center">
-                  <div class="subheader">Бюджет закупки</div>
-                  <span class="avatar avatar-sm bg-green-lt ms-auto"><i class="ti ti-currency-rubel"></i></span>
-                </div>
-                <div class="h1 mb-2 mt-1 numeric"><span id="kpi-value">0</span> <span class="fs-3 fw-normal text-secondary">₽</span></div>
-                <div class="d-flex mb-1 small text-secondary">
-                  <span>По себестоимости каталога</span>
-                </div>
-                <div class="progress progress-sm">
-                  <div class="progress-bar bg-green" style="width: 100%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Master Data Table Card -->
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">Матрица пополнения</h3>
-            <div class="card-actions d-flex flex-wrap gap-2 align-items-center">
-              <div class="input-icon">
-                <span class="input-icon-addon"><i class="ti ti-search"></i></span>
-                <input id="search" type="search" class="form-control form-control-sm" placeholder="Поиск по SKU, названию, баркоду…" style="min-width: 240px;">
-              </div>
-              <div class="btn-group btn-group-sm" role="group" aria-label="Фильтр статуса">
-                <button type="button" class="btn btn-primary" data-status="" aria-pressed="true">Все</button>
-                <button type="button" class="btn btn-white" data-status="CRITICAL" aria-pressed="false">Критично</button>
-                <button type="button" class="btn btn-white" data-status="WARNING" aria-pressed="false">Скоро</button>
-                <button type="button" class="btn btn-white" data-status="OK" aria-pressed="false">Норма</button>
-              </div>
-              <select id="marketplace" class="form-select form-select-sm w-auto" aria-label="Маркетплейс">
-                <option value="">Все МП</option>
-                <option value="WB">Wildberries</option>
-                <option value="Ozon">Ozon</option>
-              </select>
-              <select id="sort" class="form-select form-select-sm w-auto" aria-label="Сортировка">
-                <option value="">По приоритету</option>
-                <option value="days_of_cover:ascending">Дней до 0 ↑</option>
-                <option value="days_of_cover:descending">Дней до 0 ↓</option>
-                <option value="order_qty:descending">К закупке ↓</option>
-                <option value="order_value:descending">Сумма закупки ↓</option>
-                <option value="velocity_30:descending">Продажи/день ↓</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table card-table table-vcenter text-nowrap datatable table-hover">
-              <thead>
-                <tr>
-                  <th>Товар / SKU</th>
-                  <th>Статус</th>
-                  <th class="text-end"><button type="button" class="sort-btn" data-sort="available">Остаток <i class="ti ti-arrows-sort"></i></button></th>
-                  <th class="text-end"><button type="button" class="sort-btn" data-sort="velocity_30">Продажи/д <i class="ti ti-arrows-sort"></i></button></th>
-                  <th class="text-end"><button type="button" class="sort-btn" data-sort="days_of_cover">Дней до 0 <i class="ti ti-arrows-sort"></i></button></th>
-                  <th class="text-end"><button type="button" class="sort-btn" data-sort="order_qty">К закупке <i class="ti ti-arrows-sort"></i></button></th>
-                  <th class="text-end"><button type="button" class="sort-btn" data-sort="order_value">Сумма <i class="ti ti-arrows-sort"></i></button></th>
-                </tr>
-              </thead>
-              <tbody id="rows">
-                <tr><td colspan="7" class="text-center text-secondary py-4">Загрузка данных…</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="card-footer d-flex align-items-center justify-content-between small text-secondary">
-            <span>Кликните по любой строке для просмотра формулы расчёта, разбивки по кабинетам и Telegram-уведомления.</span>
-            <span id="footer-hint"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Offcanvas Drawer -->
-<div class="offcanvas offcanvas-end offcanvas-detail" tabindex="-1" id="drawer" aria-labelledby="drawer-title">
-  <div class="offcanvas-header border-bottom">
-    <div>
-      <div class="text-secondary small" id="drawer-sku"></div>
-      <h2 class="offcanvas-title h3 mb-0" id="drawer-title">Детали SKU</h2>
-    </div>
-    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
-  </div>
-  <div class="offcanvas-body" id="drawer-body">
-    <div class="card mb-3 bg-body-tertiary">
-      <div class="card-body py-3">
-        <div class="subheader mb-2">Параметры расчёта</div>
-        <div class="datagrid" id="formula-values"></div>
-      </div>
-    </div>
-
-    <div class="subheader mb-2">Разбивка по кабинетам</div>
-    <div id="drawer-cabinets" class="mb-4"></div>
-
-    <div class="card">
-      <div class="card-header py-2">
-        <h4 class="card-title mb-0"><i class="ti ti-brand-telegram me-1 text-azure"></i>Превью Telegram-алерта</h4>
-        <div class="card-actions">
-          <div class="btn-group btn-group-sm" role="group">
-            <button type="button" class="btn btn-primary" id="alert-sku" aria-pressed="true">По SKU</button>
-            <button type="button" class="btn btn-white" id="alert-report" aria-pressed="false">Весь отчёт</button>
-          </div>
-        </div>
-      </div>
-      <div class="card-body">
-        <textarea id="alert-text" class="form-control font-monospace small mb-2" rows="6" readonly></textarea>
-        <button type="button" id="copy" class="btn btn-sm btn-outline-primary">
-          <i class="ti ti-copy me-1"></i>Скопировать текст
+    <div class="navigation">
+      <div role="group" aria-labelledby="nav-status-label">
+        <h2 class="nav-label" id="nav-status-label">Статусы запаса</h2>
+        <button class="nav-link" type="button" data-nav-status="" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Все позиции
+          <span class="nav-count" id="nav-count-all">0</span>
+        </button>
+        <button class="nav-link" type="button" data-nav-status="CRITICAL" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Критично
+          <span class="nav-count" id="nav-count-critical">0</span>
+        </button>
+        <button class="nav-link" type="button" data-nav-status="WARNING" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Скоро заказ
+          <span class="nav-count" id="nav-count-warning">0</span>
+        </button>
+        <button class="nav-link" type="button" data-nav-status="OK" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Норма и избыток
+          <span class="nav-count" id="nav-count-ok">0</span>
         </button>
       </div>
+      <div role="group" aria-labelledby="nav-market-label">
+        <h2 class="nav-label" id="nav-market-label">Площадки</h2>
+        <button class="nav-link" type="button" data-nav-mp="" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>Все площадки
+        </button>
+        <button class="nav-link" type="button" data-nav-mp="WB" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Wildberries
+        </button>
+        <button class="nav-link" type="button" data-nav-mp="Ozon" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Ozon
+        </button>
+      </div>
+      <div>
+        <label class="nav-label" for="cabinet">Кабинет</label>
+        <div class="nav-field">
+          <select id="cabinet" class="field-control"><option value="">Все кабинеты</option></select>
+        </div>
+      </div>
     </div>
-  </div>
+    <div class="sidebar-bottom">
+      <p class="mode" id="mode">Загрузка…</p>
+      <p class="snapshot-date" id="as-of"></p>
+    </div>
+  </aside>
+  <main class="main" id="main" tabindex="-1">
+    <header class="page-header">
+      <div>
+        <div class="breadcrumb">
+          <button class="button icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Открыть фильтры" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Закупки
+        </div>
+        <h1>План закупок</h1>
+        <p class="subtitle">Остатки и рекомендации по заказу для Wildberries и Ozon</p>
+      </div>
+      <div class="header-actions">
+        <label class="target-control">
+          Запас
+          <input id="target" class="numeric" type="number" min="1" max="180" value="30" aria-label="Целевой запас, дней">
+          дн.
+        </label>
+        <button id="refresh" class="button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Обновить
+        </button>
+        <button id="export" class="button accent" type="button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Экспорт XLSX
+        </button>
+        <button id="json-export" class="button icon-button" type="button" aria-label="Скачать JSON-снимок" title="Скачать JSON-снимок" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="filter-bar">
+      <div class="pills" role="group" aria-label="Фильтр статуса">
+        <button class="pill-button" type="button" data-status="" aria-pressed="true">Все</button>
+        <button class="pill-button" type="button" data-status="CRITICAL" aria-pressed="false">Критично</button>
+        <button class="pill-button" type="button" data-status="WARNING" aria-pressed="false">Скоро</button>
+        <button class="pill-button" type="button" data-status="OK" aria-pressed="false">Норма</button>
+      </div>
+      <label class="search-box">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" class="field-control" type="search" placeholder="Поиск по SKU, названию, штрихкоду" aria-label="Поиск по SKU, названию, штрихкоду">
+      </label>
+    </div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <div id="live-note" class="notice" role="status" hidden>Для Ozon в живом режиме отображаются фактические остатки FBO/FBS из API кабинета.</div>
+    <section class="kpis" aria-label="Сводка по закупкам">
+      <article class="card kpi">
+        <div class="kpi-head"><h2 class="kpi-title">SKU к закупке</h2><span class="kpi-icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span></div>
+        <strong class="kpi-value" id="kpi-skus">0</strong>
+        <p class="kpi-note" id="row-count" role="status">Загрузка данных…</p>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="bar-skus" style="width: 0%"></div></div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-head"><h2 class="kpi-title">Критичные позиции</h2><span class="kpi-icon is-danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span></div>
+        <strong class="kpi-value is-danger" id="kpi-critical">0</strong>
+        <p class="kpi-note">Запас меньше срока поставки</p>
+        <div class="progress" aria-hidden="true"><div class="progress-bar is-danger" id="bar-critical" style="width: 0%"></div></div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-head"><h2 class="kpi-title">Итого к заказу</h2><span class="kpi-icon is-blue"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span></div>
+        <strong class="kpi-value"><span id="kpi-order">0</span> <span class="kpi-unit">шт.</span></strong>
+        <p class="kpi-note">С учётом кратности коробов</p>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-head"><h2 class="kpi-title">Бюджет закупки</h2><span class="kpi-icon is-success"><svg class="icon" aria-hidden="true"><use href="#i-ruble"/></svg></span></div>
+        <strong class="kpi-value"><span id="kpi-value">0</span> <span class="kpi-unit">₽</span></strong>
+        <p class="kpi-note">По себестоимости каталога</p>
+      </article>
+    </section>
+    <section class="card table-card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">Матрица пополнения</h2>
+        <div class="table-controls">
+          <select id="marketplace" class="field-control" aria-label="Маркетплейс">
+            <option value="">Все площадки</option>
+            <option value="WB">Wildberries</option>
+            <option value="Ozon">Ozon</option>
+          </select>
+          <select id="sort" class="field-control" aria-label="Сортировка">
+            <option value="">По приоритету</option>
+            <option value="available:ascending">Остаток ↑</option>
+            <option value="available:descending">Остаток ↓</option>
+            <option value="velocity_30:ascending">Продажи/день ↑</option>
+            <option value="velocity_30:descending">Продажи/день ↓</option>
+            <option value="days_of_cover:ascending">Дней до 0 ↑</option>
+            <option value="days_of_cover:descending">Дней до 0 ↓</option>
+            <option value="order_qty:ascending">К закупке ↑</option>
+            <option value="order_qty:descending">К закупке ↓</option>
+            <option value="order_value:ascending">Сумма закупки ↑</option>
+            <option value="order_value:descending">Сумма закупки ↓</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table aria-labelledby="table-title">
+          <thead>
+            <tr>
+              <th scope="col">Товар / SKU</th>
+              <th scope="col">Статус</th>
+              <th scope="col" class="numeric-col" aria-label="Остаток"><button type="button" class="sort-button" data-sort="available">Остаток <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+              <th scope="col" class="numeric-col" aria-label="Продажи/день"><button type="button" class="sort-button" data-sort="velocity_30">Продажи/день <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+              <th scope="col" class="numeric-col" aria-label="Дней до 0"><button type="button" class="sort-button" data-sort="days_of_cover">Дней до 0 <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+              <th scope="col" class="numeric-col" aria-label="К закупке"><button type="button" class="sort-button" data-sort="order_qty">К закупке <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+              <th scope="col" class="numeric-col" aria-label="Сумма"><button type="button" class="sort-button" data-sort="order_value">Сумма <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td colspan="7" class="empty-row">Загрузка данных…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footer">Откройте товар, чтобы посмотреть расчёт и разбивку по кабинетам.</p>
+    </section>
+  </main>
 </div>
-
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <div>
+      <p class="drawer-caption" id="drawer-sku"></p>
+      <h2 id="drawer-title">Детали SKU</h2>
+    </div>
+    <form method="dialog">
+      <button class="button icon-button" type="submit" aria-label="Закрыть детали" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </form>
+  </div>
+  <div class="drawer-body" id="drawer-body">
+    <section class="card detail-card" aria-labelledby="formula-title">
+      <h3 class="detail-title" id="formula-title">Параметры расчёта</h3>
+      <dl class="detail-grid" id="formula-values"></dl>
+    </section>
+    <section class="detail-section" aria-labelledby="cabinets-title">
+      <h3 class="detail-title" id="cabinets-title">Разбивка по кабинетам</h3>
+      <div class="detail-section" id="drawer-cabinets"></div>
+    </section>
+    <section class="card detail-card telegram" aria-labelledby="telegram-title">
+      <h3 class="detail-title" id="telegram-title">
+        <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Превью Telegram-алерта
+      </h3>
+      <div class="pills" role="group" aria-label="Область Telegram-превью">
+        <button class="pill-button" type="button" id="alert-sku" aria-pressed="true">По SKU</button>
+        <button class="pill-button" type="button" id="alert-report" aria-pressed="false">Весь отчёт</button>
+      </div>
+      <textarea id="alert-text" class="numeric" rows="6" aria-label="Текст Telegram-алерта" readonly></textarea>
+      <button class="button" type="button" id="copy">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-label">Скопировать текст</span>
+      </button>
+    </section>
+  </div>
+</dialog>
 <script id="demo-data" type="application/json">{"mode":"mock","generated_at":"2026-12-29T09:00:00+00:00","target_days":30,"cabinet":null,"cabinets":["WB-Основной","WB-Бренд2","Ozon-Основной"],"rows":[{"sku":"HM-101","name":"Органайзер для холодильника, 3 л","category":"Хранение","pack_size":12,"lead_time_days":8,"cost":188.0,"sales_14":378,"sales_30":811,"available":91,"in_way_to_client":6,"in_way_from_client":3,"incoming_supply":0,"eligible_stock":94,"order_qty":960,"order_value":180480.0,"price":556.32,"commission":110.5,"commission_pct":19.93,"logistics":58.84,"margin":198.98,"margin_pct":35.63,"velocity_14":27.0,"velocity_30":27.03,"days_of_cover":3.48,"status":"CRITICAL","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210000","barcode":"2005738400000","sales_14":140,"sales_30":301,"velocity_14":10.0,"velocity_30":10.03,"available":30,"in_way_to_client":1,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":31,"days_of_cover":3.09,"status":"CRITICAL","safety_guard":null,"cost":188.0,"price":549.0,"commission_pct":20.0,"commission":109.8,"logistics":55.0,"margin":196.2,"margin_pct":35.74,"order_qty":360,"order_value":67680.0},{"cabinet":"WB-Бренд2","external_id":"310210100","barcode":"2005738410000","sales_14":112,"sales_30":241,"velocity_14":8.0,"velocity_30":8.03,"available":16,"in_way_to_client":2,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":17,"days_of_cover":2.12,"status":"CRITICAL","safety_guard":null,"cost":188.0,"price":529.0,"commission_pct":22.0,"commission":116.38,"logistics":59.0,"margin":165.62,"margin_pct":31.31,"order_qty":300,"order_value":56400.0},{"cabinet":"Ozon-Основной","external_id":"DOM-041","barcode":"2005738420000","sales_14":126,"sales_30":269,"velocity_14":9.0,"velocity_30":8.97,"available":45,"in_way_to_client":3,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":46,"days_of_cover":5.13,"status":"CRITICAL","safety_guard":null,"cost":188.0,"price":589.0,"commission_pct":18.0,"commission":106.02,"logistics":63.0,"margin":231.98,"margin_pct":39.39,"order_qty":300,"order_value":56400.0}]},{"sku":"TX-316","name":"Полотенца вафельные, 3 шт.","category":"Текстиль","pack_size":10,"lead_time_days":7,"cost":215.0,"sales_14":294,"sales_30":627,"available":74,"in_way_to_client":12,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":74,"order_qty":490,"order_value":105350.0,"price":656.62,"commission":130.32,"commission_pct":19.9,"logistics":59.81,"margin":251.49,"margin_pct":38.2,"velocity_14":21.0,"velocity_30":20.9,"days_of_cover":3.54,"status":"CRITICAL","safety_guard":true,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210002","barcode":"2005738400002","sales_14":112,"sales_30":239,"velocity_14":8.0,"velocity_30":7.97,"available":32,"in_way_to_client":3,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":32,"days_of_cover":4.02,"status":"CRITICAL","safety_guard":null,"cost":215.0,"price":649.0,"commission_pct":20.0,"commission":129.8,"logistics":56.0,"margin":248.2,"margin_pct":38.24,"order_qty":270,"order_value":58050.0},{"cabinet":"WB-Бренд2","external_id":"310210102","barcode":"2005738410002","sales_14":84,"sales_30":179,"velocity_14":6.0,"velocity_30":5.97,"available":0,"in_way_to_client":4,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":0,"days_of_cover":0.0,"status":"CRITICAL","safety_guard":"Нулевой остаток при наличии заказов. Сверьте данные кабинета.","cost":215.0,"price":629.0,"commission_pct":22.0,"commission":138.38,"logistics":60.0,"margin":215.62,"margin_pct":34.28,"order_qty":0,"order_value":0.0},{"cabinet":"Ozon-Основной","external_id":"DOM-043","barcode":"2005738420002","sales_14":98,"sales_30":209,"velocity_14":7.0,"velocity_30":6.97,"available":42,"in_way_to_client":5,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":42,"days_of_cover":6.03,"status":"CRITICAL","safety_guard":null,"cost":215.0,"price":689.0,"commission_pct":18.0,"commission":124.02,"logistics":64.0,"margin":285.98,"margin_pct":41.51,"order_qty":220,"order_value":47300.0}]},{"sku":"KT-204","name":"Термокружка стальная, 450 мл","category":"Посуда","pack_size":8,"lead_time_days":12,"cost":412.0,"sales_14":252,"sales_30":539,"available":97,"in_way_to_client":9,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":97,"order_qty":672,"order_value":276864.0,"price":1197.76,"commission":237.85,"commission_pct":19.89,"logistics":66.76,"margin":481.14,"margin_pct":40.13,"velocity_14":18.0,"velocity_30":17.97,"days_of_cover":5.4,"status":"CRITICAL","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210001","barcode":"2005738400001","sales_14":98,"sales_30":211,"velocity_14":7.0,"velocity_30":7.03,"available":35,"in_way_to_client":2,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":35,"days_of_cover":4.98,"status":"CRITICAL","safety_guard":null,"cost":412.0,"price":1190.0,"commission_pct":20.0,"commission":238.0,"logistics":63.0,"margin":477.0,"margin_pct":40.08,"order_qty":264,"order_value":108768.0},{"cabinet":"WB-Бренд2","external_id":"310210101","barcode":"2005738410001","sales_14":70,"sales_30":149,"velocity_14":5.0,"velocity_30":4.97,"available":20,"in_way_to_client":3,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":20,"days_of_cover":4.03,"status":"CRITICAL","safety_guard":null,"cost":412.0,"price":1170.0,"commission_pct":22.0,"commission":257.4,"logistics":67.0,"margin":433.6,"margin_pct":37.06,"order_qty":192,"order_value":79104.0},{"cabinet":"Ozon-Основной","external_id":"DOM-042","barcode":"2005738420001","sales_14":84,"sales_30":179,"velocity_14":6.0,"velocity_30":5.97,"available":42,"in_way_to_client":4,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":42,"days_of_cover":7.04,"status":"WARNING","safety_guard":null,"cost":412.0,"price":1230.0,"commission_pct":18.0,"commission":221.4,"logistics":71.0,"margin":525.6,"margin_pct":42.73,"order_qty":216,"order_value":88992.0}]},{"sku":"HM-108","name":"Короб складной для белья, 28 л","category":"Хранение","pack_size":6,"lead_time_days":9,"cost":365.0,"sales_14":210,"sales_30":448,"available":141,"in_way_to_client":15,"in_way_from_client":3,"incoming_supply":5,"eligible_stock":149,"order_qty":444,"order_value":162060.0,"price":1007.08,"commission":199.66,"commission_pct":19.86,"logistics":65.74,"margin":376.68,"margin_pct":37.35,"velocity_14":15.0,"velocity_30":14.93,"days_of_cover":9.98,"status":"WARNING","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210003","barcode":"2005738400003","sales_14":84,"sales_30":179,"velocity_14":6.0,"velocity_30":5.97,"available":54,"in_way_to_client":4,"in_way_from_client":1,"incoming_supply":5,"eligible_stock":60,"days_of_cover":10.06,"status":"WARNING","safety_guard":null,"cost":365.0,"price":999.0,"commission_pct":20.0,"commission":199.8,"logistics":62.0,"margin":372.2,"margin_pct":37.26,"order_qty":174,"order_value":63510.0},{"cabinet":"WB-Бренд2","external_id":"310210103","barcode":"2005738410003","sales_14":56,"sales_30":119,"velocity_14":4.0,"velocity_30":3.97,"available":32,"in_way_to_client":5,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":33,"days_of_cover":8.32,"status":"WARNING","safety_guard":null,"cost":365.0,"price":979.0,"commission_pct":22.0,"commission":215.38,"logistics":66.0,"margin":332.62,"margin_pct":33.98,"order_qty":126,"order_value":45990.0},{"cabinet":"Ozon-Основной","external_id":"DOM-044","barcode":"2005738420003","sales_14":70,"sales_30":150,"velocity_14":5.0,"velocity_30":5.0,"available":55,"in_way_to_client":6,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":56,"days_of_cover":11.2,"status":"WARNING","safety_guard":null,"cost":365.0,"price":1039.0,"commission_pct":18.0,"commission":187.02,"logistics":70.0,"margin":416.98,"margin_pct":40.13,"order_qty":144,"order_value":52560.0}]},{"sku":"KT-220","name":"Набор разделочных досок, 3 шт.","category":"Посуда","pack_size":8,"lead_time_days":10,"cost":329.0,"sales_14":210,"sales_30":450,"available":171,"in_way_to_client":12,"in_way_from_client":0,"incoming_supply":6,"eligible_stock":177,"order_qty":432,"order_value":142128.0,"price":907.09,"commission":179.8,"commission_pct":19.86,"logistics":63.75,"margin":334.53,"margin_pct":36.82,"velocity_14":15.0,"velocity_30":15.0,"days_of_cover":11.8,"status":"WARNING","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210004","barcode":"2005738400004","sales_14":84,"sales_30":179,"velocity_14":6.0,"velocity_30":5.97,"available":66,"in_way_to_client":5,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":66,"days_of_cover":11.06,"status":"WARNING","safety_guard":null,"cost":329.0,"price":899.0,"commission_pct":20.0,"commission":179.8,"logistics":60.0,"margin":330.2,"margin_pct":36.73,"order_qty":176,"order_value":57904.0},{"cabinet":"WB-Бренд2","external_id":"310210104","barcode":"2005738410004","sales_14":56,"sales_30":120,"velocity_14":4.0,"velocity_30":4.0,"available":40,"in_way_to_client":6,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":40,"days_of_cover":10.0,"status":"WARNING","safety_guard":null,"cost":329.0,"price":879.0,"commission_pct":22.0,"commission":193.38,"logistics":64.0,"margin":292.62,"margin_pct":33.29,"order_qty":120,"order_value":39480.0},{"cabinet":"Ozon-Основной","external_id":"DOM-045","barcode":"2005738420004","sales_14":70,"sales_30":151,"velocity_14":5.0,"velocity_30":5.03,"available":65,"in_way_to_client":1,"in_way_from_client":0,"incoming_supply":6,"eligible_stock":71,"days_of_cover":14.11,"status":"OK","safety_guard":null,"cost":329.0,"price":939.0,"commission_pct":18.0,"commission":169.02,"logistics":68.0,"margin":372.98,"margin_pct":39.72,"order_qty":136,"order_value":44744.0}]},{"sku":"CL-402","name":"Салфетки из микрофибры, 6 шт.","category":"Уборка","pack_size":12,"lead_time_days":5,"cost":145.0,"sales_14":294,"sales_30":632,"available":260,"in_way_to_client":9,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":260,"order_qty":504,"order_value":73080.0,"price":466.63,"commission":92.51,"commission_pct":19.91,"logistics":56.82,"margin":172.3,"margin_pct":36.75,"velocity_14":21.0,"velocity_30":21.07,"days_of_cover":12.34,"status":"WARNING","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210005","barcode":"2005738400005","sales_14":112,"sales_30":240,"velocity_14":8.0,"velocity_30":8.0,"available":96,"in_way_to_client":6,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":96,"days_of_cover":12.0,"status":"WARNING","safety_guard":null,"cost":145.0,"price":459.0,"commission_pct":20.0,"commission":91.8,"logistics":53.0,"margin":169.2,"margin_pct":36.86,"order_qty":192,"order_value":27840.0},{"cabinet":"WB-Бренд2","external_id":"310210105","barcode":"2005738410005","sales_14":84,"sales_30":181,"velocity_14":6.0,"velocity_30":6.03,"available":66,"in_way_to_client":1,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":66,"days_of_cover":10.94,"status":"WARNING","safety_guard":null,"cost":145.0,"price":439.0,"commission_pct":22.0,"commission":96.58,"logistics":57.0,"margin":140.42,"margin_pct":31.99,"order_qty":156,"order_value":22620.0},{"cabinet":"Ozon-Основной","external_id":"DOM-046","barcode":"2005738420005","sales_14":98,"sales_30":211,"velocity_14":7.0,"velocity_30":7.03,"available":98,"in_way_to_client":2,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":98,"days_of_cover":13.93,"status":"WARNING","safety_guard":null,"cost":145.0,"price":499.0,"commission_pct":18.0,"commission":89.82,"logistics":61.0,"margin":203.18,"margin_pct":40.72,"order_qty":156,"order_value":22620.0}]},{"sku":"TX-330","name":"Коврик для ванной, 50 × 80 см","category":"Текстиль","pack_size":6,"lead_time_days":8,"cost":350.0,"sales_14":168,"sales_30":363,"available":233,"in_way_to_client":6,"in_way_from_client":3,"incoming_supply":0,"eligible_stock":236,"order_qty":234,"order_value":81900.0,"price":957.32,"commission":189.53,"commission_pct":19.83,"logistics":64.67,"margin":353.12,"margin_pct":36.83,"velocity_14":12.0,"velocity_30":12.1,"days_of_cover":19.5,"status":"OK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210006","barcode":"2005738400006","sales_14":70,"sales_30":151,"velocity_14":5.0,"velocity_30":5.03,"available":95,"in_way_to_client":1,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":96,"days_of_cover":19.07,"status":"OK","safety_guard":null,"cost":350.0,"price":949.0,"commission_pct":20.0,"commission":189.8,"logistics":61.0,"margin":348.2,"margin_pct":36.69,"order_qty":96,"order_value":33600.0},{"cabinet":"WB-Бренд2","external_id":"310210106","barcode":"2005738410006","sales_14":42,"sales_30":91,"velocity_14":3.0,"velocity_30":3.03,"available":54,"in_way_to_client":2,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":55,"days_of_cover":18.13,"status":"OK","safety_guard":null,"cost":350.0,"price":929.0,"commission_pct":22.0,"commission":204.38,"logistics":65.0,"margin":309.62,"margin_pct":33.33,"order_qty":66,"order_value":23100.0},{"cabinet":"Ozon-Основной","external_id":"DOM-047","barcode":"2005738420006","sales_14":56,"sales_30":121,"velocity_14":4.0,"velocity_30":4.03,"available":84,"in_way_to_client":3,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":85,"days_of_cover":21.07,"status":"OK","safety_guard":null,"cost":350.0,"price":989.0,"commission_pct":18.0,"commission":178.02,"logistics":69.0,"margin":391.98,"margin_pct":39.63,"order_qty":72,"order_value":25200.0}]},{"sku":"HM-126","name":"Плечики бархатные, 10 шт.","category":"Хранение","pack_size":10,"lead_time_days":11,"cost":293.0,"sales_14":168,"sales_30":361,"available":317,"in_way_to_client":9,"in_way_from_client":0,"incoming_supply":5,"eligible_stock":322,"order_qty":190,"order_value":55670.0,"price":867.14,"commission":171.73,"commission_pct":19.84,"logistics":62.65,"margin":339.77,"margin_pct":39.12,"velocity_14":12.0,"velocity_30":12.03,"days_of_cover":26.76,"status":"OK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210007","barcode":"2005738400007","sales_14":70,"sales_30":151,"velocity_14":5.0,"velocity_30":5.03,"available":130,"in_way_to_client":2,"in_way_from_client":0,"incoming_supply":5,"eligible_stock":135,"days_of_cover":26.82,"status":"OK","safety_guard":null,"cost":293.0,"price":859.0,"commission_pct":20.0,"commission":171.8,"logistics":59.0,"margin":335.2,"margin_pct":39.02,"order_qty":80,"order_value":23440.0},{"cabinet":"WB-Бренд2","external_id":"310210107","barcode":"2005738410007","sales_14":42,"sales_30":91,"velocity_14":3.0,"velocity_30":3.03,"available":75,"in_way_to_client":3,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":75,"days_of_cover":24.73,"status":"OK","safety_guard":null,"cost":293.0,"price":839.0,"commission_pct":22.0,"commission":184.58,"logistics":63.0,"margin":298.42,"margin_pct":35.57,"order_qty":50,"order_value":14650.0},{"cabinet":"Ozon-Основной","external_id":"DOM-048","barcode":"2005738420007","sales_14":56,"sales_30":119,"velocity_14":4.0,"velocity_30":3.97,"available":112,"in_way_to_client":4,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":112,"days_of_cover":28.24,"status":"OK","safety_guard":null,"cost":293.0,"price":899.0,"commission_pct":18.0,"commission":161.82,"logistics":67.0,"margin":377.18,"margin_pct":41.96,"order_qty":60,"order_value":17580.0}]},{"sku":"HM-144","name":"Вакуумные пакеты, 5 шт.","category":"Хранение","pack_size":10,"lead_time_days":7,"cost":232.0,"sales_14":126,"sales_30":268,"available":265,"in_way_to_client":12,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":265,"order_qty":80,"order_value":18560.0,"price":708.03,"commission":139.63,"commission_pct":19.77,"logistics":59.57,"margin":276.83,"margin_pct":39.02,"velocity_14":9.0,"velocity_30":8.93,"days_of_cover":29.66,"status":"OK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210010","barcode":"2005738400010","sales_14":56,"sales_30":119,"velocity_14":4.0,"velocity_30":3.97,"available":116,"in_way_to_client":5,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":116,"days_of_cover":29.24,"status":"OK","safety_guard":null,"cost":232.0,"price":699.0,"commission_pct":20.0,"commission":139.8,"logistics":56.0,"margin":271.2,"margin_pct":38.8,"order_qty":40,"order_value":9280.0},{"cabinet":"WB-Бренд2","external_id":"310210110","barcode":"2005738410010","sales_14":28,"sales_30":59,"velocity_14":2.0,"velocity_30":1.97,"available":56,"in_way_to_client":6,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":56,"days_of_cover":28.47,"status":"OK","safety_guard":null,"cost":232.0,"price":679.0,"commission_pct":22.0,"commission":149.38,"logistics":60.0,"margin":237.62,"margin_pct":35.0,"order_qty":20,"order_value":4640.0},{"cabinet":"Ozon-Основной","external_id":"DOM-051","barcode":"2005738420010","sales_14":42,"sales_30":90,"velocity_14":3.0,"velocity_30":3.0,"available":93,"in_way_to_client":1,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":93,"days_of_cover":31.0,"status":"OK","safety_guard":null,"cost":232.0,"price":739.0,"commission_pct":18.0,"commission":133.02,"logistics":64.0,"margin":309.98,"margin_pct":41.95,"order_qty":20,"order_value":4640.0}]},{"sku":"KT-243","name":"Бутылка спортивная, 750 мл","category":"Посуда","pack_size":12,"lead_time_days":8,"cost":248.0,"sales_14":210,"sales_30":449,"available":501,"in_way_to_client":12,"in_way_from_client":0,"incoming_supply":6,"eligible_stock":507,"order_qty":72,"order_value":17856.0,"price":756.97,"commission":150.02,"commission_pct":19.87,"logistics":60.71,"margin":298.24,"margin_pct":39.32,"velocity_14":15.0,"velocity_30":14.97,"days_of_cover":33.88,"status":"OK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210008","barcode":"2005738400008","sales_14":84,"sales_30":181,"velocity_14":6.0,"velocity_30":6.03,"available":198,"in_way_to_client":3,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":198,"days_of_cover":32.82,"status":"OK","safety_guard":null,"cost":248.0,"price":749.0,"commission_pct":20.0,"commission":149.8,"logistics":57.0,"margin":294.2,"margin_pct":39.28,"order_qty":36,"order_value":8928.0},{"cabinet":"WB-Бренд2","external_id":"310210108","barcode":"2005738410008","sales_14":56,"sales_30":119,"velocity_14":4.0,"velocity_30":3.97,"available":128,"in_way_to_client":4,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":128,"days_of_cover":32.27,"status":"OK","safety_guard":null,"cost":248.0,"price":729.0,"commission_pct":22.0,"commission":160.38,"logistics":61.0,"margin":259.62,"margin_pct":35.61,"order_qty":24,"order_value":5952.0},{"cabinet":"Ozon-Основной","external_id":"DOM-049","barcode":"2005738420008","sales_14":70,"sales_30":149,"velocity_14":5.0,"velocity_30":4.97,"available":175,"in_way_to_client":5,"in_way_from_client":0,"incoming_supply":6,"eligible_stock":181,"days_of_cover":36.44,"status":"OK","safety_guard":null,"cost":248.0,"price":789.0,"commission_pct":18.0,"commission":142.02,"logistics":65.0,"margin":333.98,"margin_pct":42.33,"order_qty":12,"order_value":2976.0}]},{"sku":"CL-418","name":"Щётка для посуды со сменной насадкой","category":"Уборка","pack_size":12,"lead_time_days":6,"cost":145.0,"sales_14":126,"sales_30":267,"available":328,"in_way_to_client":15,"in_way_from_client":3,"incoming_supply":0,"eligible_stock":331,"order_qty":0,"order_value":0.0,"price":487.91,"commission":96.15,"commission_pct":19.78,"logistics":56.55,"margin":190.21,"margin_pct":38.84,"velocity_14":9.0,"velocity_30":8.9,"days_of_cover":37.19,"status":"OK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210009","barcode":"2005738400009","sales_14":56,"sales_30":119,"velocity_14":4.0,"velocity_30":3.97,"available":144,"in_way_to_client":4,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":145,"days_of_cover":36.55,"status":"OK","safety_guard":null,"cost":145.0,"price":479.0,"commission_pct":20.0,"commission":95.8,"logistics":53.0,"margin":185.2,"margin_pct":38.66,"order_qty":0,"order_value":0.0},{"cabinet":"WB-Бренд2","external_id":"310210109","barcode":"2005738410009","sales_14":28,"sales_30":59,"velocity_14":2.0,"velocity_30":1.97,"available":70,"in_way_to_client":5,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":71,"days_of_cover":36.1,"status":"OK","safety_guard":null,"cost":145.0,"price":459.0,"commission_pct":22.0,"commission":100.98,"logistics":57.0,"margin":156.02,"margin_pct":33.99,"order_qty":0,"order_value":0.0},{"cabinet":"Ozon-Основной","external_id":"DOM-050","barcode":"2005738420009","sales_14":42,"sales_30":89,"velocity_14":3.0,"velocity_30":2.97,"available":114,"in_way_to_client":6,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":115,"days_of_cover":38.76,"status":"OK","safety_guard":null,"cost":145.0,"price":519.0,"commission_pct":18.0,"commission":93.42,"logistics":61.0,"margin":219.58,"margin_pct":42.31,"order_qty":0,"order_value":0.0}]},{"sku":"TX-359","name":"Фартук кухонный, графит","category":"Текстиль","pack_size":8,"lead_time_days":9,"cost":227.0,"sales_14":84,"sales_30":182,"available":345,"in_way_to_client":6,"in_way_from_client":3,"incoming_supply":0,"eligible_stock":348,"order_qty":0,"order_value":0.0,"price":709.0,"commission":139.16,"commission_pct":19.67,"logistics":59.36,"margin":283.48,"margin_pct":39.91,"velocity_14":6.0,"velocity_30":6.07,"days_of_cover":57.36,"status":"OVERSTOCK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210012","barcode":"2005738400012","sales_14":42,"sales_30":90,"velocity_14":3.0,"velocity_30":3.0,"available":171,"in_way_to_client":1,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":172,"days_of_cover":57.33,"status":"OVERSTOCK","safety_guard":null,"cost":227.0,"price":699.0,"commission_pct":20.0,"commission":139.8,"logistics":56.0,"margin":276.2,"margin_pct":39.51,"order_qty":0,"order_value":0.0},{"cabinet":"WB-Бренд2","external_id":"310210112","barcode":"2005738410012","sales_14":14,"sales_30":31,"velocity_14":1.0,"velocity_30":1.03,"available":56,"in_way_to_client":2,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":57,"days_of_cover":55.16,"status":"OVERSTOCK","safety_guard":null,"cost":227.0,"price":679.0,"commission_pct":22.0,"commission":149.38,"logistics":60.0,"margin":242.62,"margin_pct":35.73,"order_qty":0,"order_value":0.0},{"cabinet":"Ozon-Основной","external_id":"DOM-053","barcode":"2005738420012","sales_14":28,"sales_30":61,"velocity_14":2.0,"velocity_30":2.03,"available":118,"in_way_to_client":3,"in_way_from_client":1,"incoming_supply":0,"eligible_stock":119,"days_of_cover":58.52,"status":"OVERSTOCK","safety_guard":null,"cost":227.0,"price":739.0,"commission_pct":18.0,"commission":133.02,"logistics":64.0,"margin":314.98,"margin_pct":42.62,"order_qty":0,"order_value":0.0}]},{"sku":"KT-259","name":"Банки для специй, 6 шт.","category":"Посуда","pack_size":6,"lead_time_days":14,"cost":469.0,"sales_14":126,"sales_30":270,"available":553,"in_way_to_client":9,"in_way_from_client":0,"incoming_supply":6,"eligible_stock":559,"order_qty":0,"order_value":0.0,"price":1299.04,"commission":256.49,"commission_pct":19.77,"logistics":69.59,"margin":503.97,"margin_pct":38.76,"velocity_14":9.0,"velocity_30":9.0,"days_of_cover":62.11,"status":"OVERSTOCK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210011","barcode":"2005738400011","sales_14":56,"sales_30":119,"velocity_14":4.0,"velocity_30":3.97,"available":244,"in_way_to_client":6,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":244,"days_of_cover":61.51,"status":"OVERSTOCK","safety_guard":null,"cost":469.0,"price":1290.0,"commission_pct":20.0,"commission":258.0,"logistics":66.0,"margin":497.0,"margin_pct":38.53,"order_qty":0,"order_value":0.0},{"cabinet":"WB-Бренд2","external_id":"310210111","barcode":"2005738410011","sales_14":28,"sales_30":60,"velocity_14":2.0,"velocity_30":2.0,"available":120,"in_way_to_client":1,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":120,"days_of_cover":60.0,"status":"OVERSTOCK","safety_guard":null,"cost":469.0,"price":1270.0,"commission_pct":22.0,"commission":279.4,"logistics":70.0,"margin":451.6,"margin_pct":35.56,"order_qty":0,"order_value":0.0},{"cabinet":"Ozon-Основной","external_id":"DOM-052","barcode":"2005738420011","sales_14":42,"sales_30":91,"velocity_14":3.0,"velocity_30":3.03,"available":189,"in_way_to_client":2,"in_way_from_client":0,"incoming_supply":6,"eligible_stock":195,"days_of_cover":64.29,"status":"OVERSTOCK","safety_guard":null,"cost":469.0,"price":1330.0,"commission_pct":18.0,"commission":239.4,"logistics":74.0,"margin":547.6,"margin_pct":41.17,"order_qty":0,"order_value":0.0}]},{"sku":"CL-445","name":"Ролик для одежды со сменными блоками","category":"Уборка","pack_size":12,"lead_time_days":7,"cost":163.0,"sales_14":84,"sales_30":183,"available":447,"in_way_to_client":9,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":447,"order_qty":0,"order_value":0.0,"price":438.95,"commission":86.05,"commission_pct":19.67,"logistics":57.34,"margin":132.55,"margin_pct":30.03,"velocity_14":6.0,"velocity_30":6.1,"days_of_cover":73.28,"status":"OVERSTOCK","safety_guard":false,"cabinets":[{"cabinet":"WB-Основной","external_id":"310210013","barcode":"2005738400013","sales_14":42,"sales_30":91,"velocity_14":3.0,"velocity_30":3.03,"available":222,"in_way_to_client":2,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":222,"days_of_cover":73.19,"status":"OVERSTOCK","safety_guard":null,"cost":163.0,"price":429.0,"commission_pct":20.0,"commission":85.8,"logistics":54.0,"margin":126.2,"margin_pct":29.42,"order_qty":0,"order_value":0.0},{"cabinet":"WB-Бренд2","external_id":"310210113","barcode":"2005738410013","sales_14":14,"sales_30":31,"velocity_14":1.0,"velocity_30":1.03,"available":73,"in_way_to_client":3,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":73,"days_of_cover":70.65,"status":"OVERSTOCK","safety_guard":null,"cost":163.0,"price":409.0,"commission_pct":22.0,"commission":89.98,"logistics":58.0,"margin":98.02,"margin_pct":23.97,"order_qty":0,"order_value":0.0},{"cabinet":"Ozon-Основной","external_id":"DOM-054","barcode":"2005738420013","sales_14":28,"sales_30":61,"velocity_14":2.0,"velocity_30":2.03,"available":152,"in_way_to_client":4,"in_way_from_client":0,"incoming_supply":0,"eligible_stock":152,"days_of_cover":74.75,"status":"OVERSTOCK","safety_guard":null,"cost":163.0,"price":469.0,"commission_pct":18.0,"commission":84.42,"logistics":62.0,"margin":159.58,"margin_pct":34.03,"order_qty":0,"order_value":0.0}]}],"summary":{"total_skus":14,"critical_skus":3,"order_qty":4078,"order_value":1113948.0,"margin_pct":37.62}}</script>
-<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
 <script>
 const element = id => document.getElementById(id);
 const demo = JSON.parse(element("demo-data").textContent);
 const statuses = {CRITICAL: "Критично", WARNING: "Скоро", OK: "Норма", OVERSTOCK: "Избыток"};
 const statusBadges = {
-    CRITICAL: "bg-red-lt",
-    WARNING: "bg-yellow-lt",
-    OK: "bg-green-lt",
-    OVERSTOCK: "bg-azure-lt"
-};
-const statusDots = {
-    CRITICAL: "bg-red",
-    WARNING: "bg-yellow",
-    OK: "bg-green",
-    OVERSTOCK: "bg-azure"
+    CRITICAL: "is-danger",
+    WARNING: "is-warn",
+    OK: "is-success",
+    OVERSTOCK: "is-blue"
 };
 const rank = Object.keys(statuses);
 const formatter = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 2});
@@ -554,8 +551,8 @@ const html = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 const sum = (rows, field) => rows.reduce((total, row) => total + row[field], 0);
 const market = cabinet => cabinet.startsWith("WB") ? "WB" : "Ozon";
 const statusButtons = [...document.querySelectorAll("[data-status]")];
-const navStatusLinks = [...document.querySelectorAll("[data-nav-status]")];
-const navMpLinks = [...document.querySelectorAll("[data-nav-mp]")];
+const navStatusButtons = [...document.querySelectorAll("[data-nav-status]")];
+const navMpButtons = [...document.querySelectorAll("[data-nav-mp]")];
 const sortButtons = [...document.querySelectorAll("[data-sort]")];
 let report;
 let visibleRows = [];
@@ -637,14 +634,14 @@ function matches(row, words) {
 }
 
 function pill(state) {
-    return '<span class="badge ' + (statusBadges[state] || "bg-secondary-lt") + '">' +
-        '<span class="status-dot me-1 ' + (statusDots[state] || "bg-secondary") + '"></span>' +
+    return '<span class="tag ' + (statusBadges[state] || "") + '">' +
+        '<span class="tag-dot" aria-hidden="true"></span>' +
         html(statuses[state]) + '</span>';
 }
 
 function mpBadges(row) {
     const mps = [...new Set(row.cabinets.map(item => market(item.cabinet)))];
-    return mps.map(mp => '<span class="badge badge-sm ' + (mp === "WB" ? "bg-purple-lt" : "bg-blue-lt") + ' me-1">' + mp + '</span>').join("");
+    return mps.map(mp => '<span class="tag ' + (mp === "WB" ? "is-violet" : "is-blue") + '">' + mp + '</span>').join("");
 }
 
 function meta(row) {
@@ -656,23 +653,20 @@ function meta(row) {
 function coverCell(row) {
     const days = row.days_of_cover;
     const pct = days == null ? 100 : Math.min(100, Math.round(days / Math.max(1, report.target_days) * 100));
-    const color = row.status === "CRITICAL" ? "bg-red" : row.status === "WARNING" ? "bg-yellow" : "bg-green";
-    return '<div class="d-flex align-items-center justify-content-end gap-2">' +
+    const color = row.status === "CRITICAL" ? "is-danger" : row.status === "WARNING" ? "is-warn" : "is-success";
+    return '<div class="cover-value">' +
         '<span class="numeric">' + number(days) + '</span>' +
-        '<div class="progress cover-bar"><div class="progress-bar ' + color + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="progress cover-track" aria-hidden="true"><div class="progress-bar ' + color + '" style="width:' + pct + '%"></div></div>' +
         '</div>';
 }
 
 function setStatusFilter(nextStatus) {
     status = nextStatus;
-    for (const btn of statusButtons) {
-        const active = btn.dataset.status === status;
-        btn.setAttribute("aria-pressed", String(active));
-        btn.classList.toggle("btn-primary", active);
-        btn.classList.toggle("btn-white", !active);
+    for (const button of statusButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.status === status));
     }
-    for (const link of navStatusLinks) {
-        link.classList.toggle("active-filter", link.dataset.navStatus === status);
+    for (const button of navStatusButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.navStatus === status));
     }
     renderView();
 }
@@ -680,8 +674,8 @@ function setStatusFilter(nextStatus) {
 function renderView() {
     if (!report) return;
     const marketName = element("marketplace").value;
-    for (const link of navMpLinks) {
-        link.classList.toggle("active-filter", link.dataset.navMp === marketName);
+    for (const button of navMpButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.navMp === marketName));
     }
     const words = element("search").value.trim().toLocaleLowerCase("ru").split(/\s+/).filter(Boolean);
     const scopedRows = marketName ? report.rows.flatMap(row => {
@@ -715,19 +709,19 @@ function renderView() {
 
     element("rows").innerHTML = visibleRows.map((row, index) =>
         '<tr class="data-row" data-row="' + index + '">' +
-        '<td><div class="d-flex flex-column">' +
+        '<td class="item-cell">' +
         '<button type="button" class="item-button">' + html(row.name) + '</button>' +
-        '<div class="small text-secondary mt-1">' + mpBadges(row) + html(meta(row)) + '</div>' +
-        '</div></td>' +
-        '<td>' + pill(row.status) +
-        (row.safety_guard ? '<div><span class="badge bg-orange-lt mt-1">Сверить остаток</span></div>' : '') + '</td>' +
-        '<td class="text-end numeric">' + number(row.available) + '</td>' +
-        '<td class="text-end numeric">' + number(row.velocity_30) + '</td>' +
-        '<td class="text-end">' + coverCell(row) + '</td>' +
-        '<td class="text-end numeric fw-bold ' + (row.order_qty > 0 ? "text-primary" : "text-secondary") + '">' + number(row.order_qty) + '</td>' +
-        '<td class="text-end numeric">' + rubles(row.order_value) + '</td>' +
+        '<div class="item-meta">' + mpBadges(row) + '<span class="numeric">' + html(meta(row)) + '</span></div></td>' +
+        '<td class="status-cell">' + pill(row.status) +
+        (row.safety_guard ? '<div class="stock-note"><span class="tag is-warn">Сверить остаток</span></div>' : '') + '</td>' +
+        '<td class="numeric-col"><span class="cell-label" aria-hidden="true">Остаток</span><span class="numeric">' + number(row.available) + '</span></td>' +
+        '<td class="numeric-col"><span class="cell-label" aria-hidden="true">Продажи/день</span><span class="numeric">' + number(row.velocity_30) + '</span></td>' +
+        '<td class="numeric-col"><span class="cell-label" aria-hidden="true">Дней до 0</span>' + coverCell(row) + '</td>' +
+        '<td class="numeric-col"><span class="cell-label" aria-hidden="true">К закупке</span>' +
+        '<span class="numeric order-qty ' + (row.order_qty > 0 ? "is-positive" : "is-empty") + '">' + number(row.order_qty) + '</span></td>' +
+        '<td class="numeric-col value-cell"><span class="cell-label" aria-hidden="true">Сумма</span><span class="numeric">' + rubles(row.order_value) + '</span></td>' +
         '</tr>'
-    ).join("") || '<tr><td colspan="7" class="text-center text-secondary py-5">По выбранным фильтрам позиций нет.</td></tr>';
+    ).join("") || '<tr><td colspan="7" class="empty-row">По выбранным фильтрам позиций нет.</td></tr>';
 }
 
 async function load(url, signal) {
@@ -750,6 +744,9 @@ function updateMarketplace(cabinet) {
     for (const option of selector.options) {
         option.disabled = Boolean(cabinet && option.value && option.value !== market(cabinet));
     }
+    for (const button of navMpButtons) {
+        button.disabled = Boolean(cabinet && button.dataset.navMp && button.dataset.navMp !== market(cabinet));
+    }
 }
 
 function render(data) {
@@ -760,6 +757,7 @@ function render(data) {
     selector.value = data.cabinet || "";
     updateMarketplace(selector.value);
     element("mode").textContent = data.mode === "mock" ? "Демо-данные" : "Данные кабинетов";
+    element("mode").classList.toggle("is-live", data.mode !== "mock");
     element("as-of").textContent = "Снимок: " + dateFormat.format(new Date(data.generated_at)) + " (МСК)";
     element("export").disabled = false;
     renderView();
@@ -805,11 +803,54 @@ function apiScope() {
 
 function setSort(value) {
     element("sort").value = value;
+    const [field, direction] = value.split(":");
+    for (const button of sortButtons) {
+        const header = button.closest("th");
+        const active = button.dataset.sort === field;
+        if (active) {
+            header.setAttribute("aria-sort", direction);
+        } else {
+            header.removeAttribute("aria-sort");
+        }
+        const icon = active ? (direction === "ascending" ? "up" : "down") : "sort";
+        button.querySelector("use").setAttribute("href", "#i-" + icon);
+    }
     renderView();
 }
 
+const sidebar = element("sidebar");
+const menuToggle = element("menu-toggle");
+const navBackdrop = element("nav-backdrop");
+const mobileSidebar = matchMedia("(max-width: 900px)");
+
+function setSidebar(open) {
+    if (sidebar.classList.contains("is-open") === open) return;
+    sidebar.classList.toggle("is-open", open);
+    navBackdrop.hidden = !open;
+    element("main").inert = open;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+        element("nav-close").focus();
+    } else if (mobileSidebar.matches) {
+        menuToggle.focus();
+    }
+}
+
+menuToggle.addEventListener("click", () => setSidebar(true));
+element("nav-close").addEventListener("click", () => setSidebar(false));
+navBackdrop.addEventListener("click", () => setSidebar(false));
+mobileSidebar.addEventListener("change", event => {
+    if (!event.matches) setSidebar(false);
+});
+sidebar.addEventListener("keydown", event => {
+    if (event.key === "Escape") setSidebar(false);
+});
+
 element("refresh").addEventListener("click", update);
-element("cabinet").addEventListener("change", update);
+element("cabinet").addEventListener("change", () => {
+    setSidebar(false);
+    update();
+});
 element("target").addEventListener("change", update);
 element("search").addEventListener("input", renderView);
 element("marketplace").addEventListener("change", renderView);
@@ -817,17 +858,17 @@ element("sort").addEventListener("change", event => setSort(event.target.value))
 for (const button of statusButtons) {
     button.addEventListener("click", () => setStatusFilter(button.dataset.status));
 }
-for (const link of navStatusLinks) {
-    link.addEventListener("click", event => {
-        event.preventDefault();
-        setStatusFilter(link.dataset.navStatus);
+for (const button of navStatusButtons) {
+    button.addEventListener("click", () => {
+        setStatusFilter(button.dataset.navStatus);
+        setSidebar(false);
     });
 }
-for (const link of navMpLinks) {
-    link.addEventListener("click", event => {
-        event.preventDefault();
-        element("marketplace").value = link.dataset.navMp;
+for (const button of navMpButtons) {
+    button.addEventListener("click", () => {
+        element("marketplace").value = button.dataset.navMp;
         renderView();
+        setSidebar(false);
     });
 }
 for (const button of sortButtons) {
@@ -841,22 +882,19 @@ for (const button of sortButtons) {
     });
 }
 
-function datagridItems(pairs) {
+function detailItems(pairs) {
     return pairs.map(([label, value]) =>
-        '<div class="datagrid-item"><div class="datagrid-title">' + html(label) +
-        '</div><div class="datagrid-content numeric">' + html(value) + '</div></div>'
+        '<div><dt>' + html(label) + '</dt><dd class="numeric">' + html(value) + '</dd></div>'
     ).join("");
 }
 
-function cabinetDetail(item, row, targetDays, open) {
+function cabinetDetail(item, row, targetDays) {
     const stock = number(item.available) + " / " + number(item.eligible_stock) + " шт.";
     const need = round(item.sales_30 * (targetDays + row.lead_time_days) / 30);
-    return '<div class="card mb-2"><div class="card-header py-2">' +
-        '<div class="d-flex align-items-center justify-content-between w-100">' +
-        '<span class="fw-bold">' + html(item.cabinet) + '</span>' + pill(item.status) +
-        '</div></div><div class="card-body py-2">' +
-        '<div class="small text-secondary mb-2">' + html(["Артикул " + item.external_id, item.barcode].filter(Boolean).join(" · ")) + '</div>' +
-        '<div class="datagrid" style="--tblr-datagrid-item-width: 11rem;">' + datagridItems([
+    return '<article class="card detail-card"><div class="detail-head">' +
+        '<h4>' + html(item.cabinet) + '</h4>' + pill(item.status) +
+        '</div><p class="detail-meta">' + html(["Артикул " + item.external_id, item.barcode].filter(Boolean).join(" · ")) + '</p>' +
+        '<dl class="detail-grid">' + detailItems([
             ["Продажи/д (14 / 30 дн.)", number(item.velocity_14) + " / " + number(item.velocity_30)],
             ["Остаток / в расчёте", stock],
             ["К клиентам / возвраты", number(item.in_way_to_client) + " / " + number(item.in_way_from_client) + " шт."],
@@ -867,9 +905,9 @@ function cabinetDetail(item, row, targetDays, open) {
             ["Цена / себестоимость", rubles(item.price) + " / " + rubles(item.cost)],
             ["Комиссия / логистика", rubles(item.commission) + " / " + rubles(item.logistics)],
             ["Маржа", rubles(item.margin) + " · " + number(item.margin_pct) + "%"]
-        ]) + '</div>' +
-        (item.safety_guard ? '<div class="alert alert-warning py-1 px-2 mt-2 mb-0 small">' + html(item.safety_guard) + '</div>' : '') +
-        '</div></div>';
+        ]) + '</dl>' +
+        (item.safety_guard ? '<p class="notice warn">' + html(item.safety_guard) + '</p>' : '') +
+        '</article>';
 }
 
 function telegramPreview(rows) {
@@ -899,11 +937,9 @@ async function showPreview(wholeReport) {
     const alertText = element("alert-text");
     const copyButton = element("copy");
     const scope = wholeReport && !demo && !element("sort").value ? apiScope() : null;
-    element("alert-sku").classList.toggle("btn-primary", !wholeReport);
-    element("alert-sku").classList.toggle("btn-white", wholeReport);
-    element("alert-report").classList.toggle("btn-primary", wholeReport);
-    element("alert-report").classList.toggle("btn-white", !wholeReport);
-    copyButton.innerHTML = '<i class="ti ti-copy me-1"></i>Скопировать текст';
+    element("alert-sku").setAttribute("aria-pressed", String(!wholeReport));
+    element("alert-report").setAttribute("aria-pressed", String(wholeReport));
+    setCopyLabel("copy", "Скопировать текст");
     copyButton.disabled = Boolean(scope);
     alertText.value = scope ? "Загрузка…" : telegramPreview(wholeReport ? visibleRows : [selectedRow]);
     if (!scope) return;
@@ -918,16 +954,6 @@ async function showPreview(wholeReport) {
 }
 
 const drawerEl = element("drawer");
-let offcanvasInstance;
-function openDrawer() {
-    if (window.bootstrap && window.bootstrap.Offcanvas) {
-        offcanvasInstance = window.bootstrap.Offcanvas.getOrCreateInstance(drawerEl);
-        offcanvasInstance.show();
-    } else {
-        drawerEl.classList.add("show");
-        drawerEl.style.visibility = "visible";
-    }
-}
 
 element("rows").addEventListener("click", event => {
     const target = event.target.closest("[data-row]");
@@ -936,31 +962,42 @@ element("rows").addEventListener("click", event => {
     const row = selectedRow;
     element("drawer-sku").textContent = row.sku + " · " + row.category;
     element("drawer-title").textContent = row.name;
-    element("formula-values").innerHTML = datagridItems([
+    element("formula-values").innerHTML = detailItems([
         ["Целевой запас", number(report.target_days) + " дн."],
         ["Срок поставки", number(row.lead_time_days) + " дн."],
         ["Размер короба", number(row.pack_size) + " шт."],
         ["К закупке", number(row.order_qty) + " шт. · " + rubles(row.order_value)]
     ]);
-    element("drawer-cabinets").innerHTML = row.cabinets.map((item, index) =>
-        cabinetDetail(item, row, report.target_days, index === 0 || Boolean(item.safety_guard))
+    element("drawer-cabinets").innerHTML = row.cabinets.map(item =>
+        cabinetDetail(item, row, report.target_days)
     ).join("");
     showPreview(false);
-    openDrawer();
+    target.querySelector(".item-button").focus({preventScroll: true});
+    drawerEl.showModal();
     element("drawer-body").scrollTop = 0;
 });
-drawerEl.addEventListener("hidden.bs.offcanvas", () => alertController?.abort());
+drawerEl.addEventListener("close", () => alertController?.abort());
+drawerEl.addEventListener("click", event => {
+    if (event.target === drawerEl) drawerEl.close();
+});
 element("alert-sku").addEventListener("click", () => showPreview(false));
 element("alert-report").addEventListener("click", () => showPreview(true));
+
+function setCopyLabel(icon, label) {
+    const copyButton = element("copy");
+    copyButton.querySelector("use").setAttribute("href", "#i-" + icon);
+    element("copy-label").textContent = label;
+}
+
 element("copy").addEventListener("click", async () => {
     const textarea = element("alert-text");
     try {
         await navigator.clipboard.writeText(textarea.value);
-        element("copy").innerHTML = '<i class="ti ti-check me-1"></i>Скопировано';
+        setCopyLabel("check", "Скопировано");
     } catch {
         textarea.focus();
         textarea.select();
-        element("copy").innerHTML = '<i class="ti ti-check me-1"></i>Выделено';
+        setCopyLabel("check", "Выделено");
     }
 });
 
