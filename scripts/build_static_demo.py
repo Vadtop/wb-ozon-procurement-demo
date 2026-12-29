@@ -1,7 +1,9 @@
 import json
 import sys
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -9,6 +11,18 @@ sys.path.insert(0, str(ROOT))
 from app.config import Settings  # noqa: E402
 from app.exporter import build_xlsx  # noqa: E402
 from app.service import fetch_totals, make_snapshot  # noqa: E402
+
+
+def same_workbook(output: Path, payload: bytes) -> bool:
+    try:
+        with ZipFile(output) as existing, ZipFile(BytesIO(payload)) as generated:
+            # openpyxl обновляет дату изменения при каждом сохранении.
+            parts = set(generated.namelist())
+            return parts == set(existing.namelist()) and all(
+                existing.read(part) == generated.read(part) for part in parts - {"docProps/core.xml"}
+            )
+    except (FileNotFoundError, BadZipFile):
+        return False
 
 
 def main() -> None:
@@ -26,7 +40,8 @@ def main() -> None:
     }.items():
         output = ROOT / name
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_bytes(payload)
+        if output.suffix != ".xlsx" or not same_workbook(output, payload):
+            output.write_bytes(payload)
         print(name)
 
 
