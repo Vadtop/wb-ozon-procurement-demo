@@ -60,7 +60,9 @@ def test_http_flow_and_sqlite_snapshots(tmp_path):
         assert "attachment" in export.headers["content-disposition"]
         workbook = load_workbook(BytesIO(export.content))
         assert workbook["Закупка"].max_row == workbook["По кабинетам"].max_row == len(filtered["rows"]) + 1
-        assert client.get("/api/procurement?target_days=0").status_code == 422
+        for route in ("/api/procurement", "/api/export/xlsx", "/api/alerts/telegram-preview"):
+            for invalid in ("", "NaN", "0", "1.5", "91"):
+                assert client.get(route, params={"target_days": invalid}).status_code == 422
         assert client.get("/api/procurement?status=OTHER").status_code == 422
         assert client.get("/api/procurement?cabinet=other").status_code == 422
     with sqlite3.connect(db) as connection:

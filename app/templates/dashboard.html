@@ -392,7 +392,7 @@ th { border-top: 1px solid var(--line); background: #F9FAFB; color: var(--muted)
       <div class="header-actions">
         <label class="target-control">
           Запас
-          <input id="target" class="numeric" type="number" min="1" max="180" value="30" aria-label="Целевой запас, дней">
+          <input id="target" class="numeric" type="number" required min="1" max="90" step="1" value="30" aria-label="Целевой запас, дней">
           дн.
         </label>
         <button id="refresh" class="button" type="button">
@@ -411,7 +411,7 @@ th { border-top: 1px solid var(--line); background: #F9FAFB; color: var(--muted)
         <button class="pill-button" type="button" data-status="" aria-pressed="true">Все</button>
         <button class="pill-button" type="button" data-status="CRITICAL" aria-pressed="false">Критично</button>
         <button class="pill-button" type="button" data-status="WARNING" aria-pressed="false">Скоро</button>
-        <button class="pill-button" type="button" data-status="OK" aria-pressed="false">Норма</button>
+        <button class="pill-button" type="button" data-status="OK" aria-pressed="false">Норма и избыток</button>
       </div>
       <label class="search-box">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
@@ -430,7 +430,7 @@ th { border-top: 1px solid var(--line); background: #F9FAFB; color: var(--muted)
       <article class="card kpi">
         <div class="kpi-head"><h2 class="kpi-title">Критичные позиции</h2><span class="kpi-icon is-danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span></div>
         <strong class="kpi-value is-danger" id="kpi-critical">0</strong>
-        <p class="kpi-note">Запас меньше срока поставки</p>
+        <p class="kpi-note">Запас меньше 7 дней хотя бы в одном кабинете</p>
         <div class="progress" aria-hidden="true"><div class="progress-bar is-danger" id="bar-critical" style="width: 0%"></div></div>
       </article>
       <article class="card kpi">
@@ -671,6 +671,11 @@ function setStatusFilter(nextStatus) {
     renderView();
 }
 
+function selectedStatuses() {
+    if (status === "OK") return ["OK", "OVERSTOCK"];
+    return status ? [status] : [];
+}
+
 function renderView() {
     if (!report) return;
     const marketName = element("marketplace").value;
@@ -690,8 +695,9 @@ function renderView() {
     element("nav-count-ok").textContent = scopedRows.filter(r => r.status === "OK" || r.status === "OVERSTOCK").length;
 
     const sort = element("sort").value.split(":");
+    const accepted = selectedStatuses();
     visibleRows = scopedRows.filter(row =>
-        (!status || row.status === status || (status === "OK" && row.status === "OVERSTOCK")) &&
+        (!accepted.length || accepted.includes(row.status)) &&
         (!words.length || matches(row, words))
     ).sort((a, b) => compareVisibleRows(sort, a, b));
 
@@ -759,19 +765,32 @@ function render(data) {
     element("mode").textContent = data.mode === "mock" ? "Демо-данные" : "Данные кабинетов";
     element("mode").classList.toggle("is-live", data.mode !== "mock");
     element("as-of").textContent = "Снимок: " + dateFormat.format(new Date(data.generated_at)) + " (МСК)";
-    element("export").disabled = false;
     renderView();
+}
+
+function syncExports() {
+    const target = element("target");
+    const disabled = !report || element("refresh").disabled || !target.validity.valid ||
+        target.valueAsNumber !== report.target_days;
+    element("export").disabled = disabled;
+    element("json-export").disabled = disabled;
 }
 
 async function update() {
     const target = element("target");
-    if (!target.reportValidity()) return;
-    const criteria = {cabinet: element("cabinet").value, target_days: target.valueAsNumber};
+    const days = target.valueAsNumber;
+    if (!target.reportValidity() || !Number.isInteger(days)) {
+        element("cabinet").value = report?.cabinet || "";
+        syncExports();
+        return;
+    }
+    const criteria = {cabinet: element("cabinet").value, target_days: days};
     requestController?.abort();
     const controller = new AbortController();
     requestController = controller;
     showError("");
     element("refresh").disabled = true;
+    syncExports();
     element("row-count").textContent = "Обновляем расчёт…";
     try {
         const data = demo ? fromDemo(criteria) : await load("/api/procurement?" + query(criteria), controller.signal);
@@ -785,7 +804,10 @@ async function update() {
         updateMarketplace(selector.value);
         element("row-count").textContent = report ? "Показан предыдущий расчёт" : "Расчёт недоступен";
     } finally {
-        if (!controller.signal.aborted) element("refresh").disabled = false;
+        if (!controller.signal.aborted) {
+            element("refresh").disabled = false;
+            syncExports();
+        }
     }
 }
 
@@ -851,6 +873,7 @@ element("cabinet").addEventListener("change", () => {
     setSidebar(false);
     update();
 });
+element("target").addEventListener("input", syncExports);
 element("target").addEventListener("change", update);
 element("search").addEventListener("input", renderView);
 element("marketplace").addEventListener("change", renderView);
@@ -1147,7 +1170,16 @@ element("export").addEventListener("click", () => {
 element("json-export").hidden = !demo;
 element("json-export").addEventListener("click", () => {
     if (!report) return;
-    const snapshot = {...report, status, rows: visibleRows, summary: summarize(visibleRows)};
+    const marketplace = element("marketplace").value;
+    const cabinets = report.cabinets.filter(name =>
+        (!report.cabinet || name === report.cabinet) && (!marketplace || market(name) === marketplace)
+    );
+    const filters = selectedStatuses();
+    const snapshot = {
+        ...report, marketplace: marketplace || null, cabinets, search: element("search").value.trim(),
+        status: filters.length === 1 ? filters[0] : null, statuses: filters,
+        rows: visibleRows, summary: summarize(visibleRows)
+    };
     const file = new Blob([JSON.stringify(snapshot, null, 2)], {type: "application/json;charset=utf-8"});
     download(file, "procurement.json");
 });

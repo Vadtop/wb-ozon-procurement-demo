@@ -49,9 +49,11 @@ Ozon использует [остатки FBO и список отправлен
 ## Пересобрать и проверить
 
 ```powershell
-python -m pytest -q
 python scripts/build_static_demo.py
+python -m pytest -q
 ruff check .
 ```
 
 Сборка создаёт `docs/index.html` и `out/procurement-sample.xlsx` с синтетическими данными независимо от `.env`.
+
+Для браузерных тестов перед запуском pytest выполните `python -m pip install playwright` и `python -m playwright install chromium`. Без Playwright или Chromium pytest пропускает эти тесты.
